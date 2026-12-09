@@ -9,6 +9,9 @@ vim.api.nvim_create_autocmd("FileType", {
 	callback = function()
 		vim.bo.commentstring = "% %s"
 		vim.bo.comments = ":%"
+		vim.bo.indentexpr = "v:lua.require'clingo-syntax.indent'.indentexpr()"
+		-- reindent when a line starts with a closing bracket
+		vim.bo.indentkeys = "0),0],0},!^F,o,O"
 	end,
 })
 
